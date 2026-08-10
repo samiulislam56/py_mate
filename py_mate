@@ -1,0 +1,225 @@
+const crypto = require('crypto');
+const algorithm = 'aes-192-cbc';
+const iv = crypto.randomBytes(16);
+
+function aesEncrypt(text,key) {
+    const cipher = crypto.createCipheriv(algorithm, key, iv);
+
+    let encrypted = cipher.update(text, 'utf8', 'hex');
+    encrypted += cipher.final('hex');
+
+    return encrypted;
+}
+
+function aesDecrypt(encryptedText,key) {
+    const decipher = crypto.createDecipheriv(algorithm, key, iv);
+
+    let decrypted = decipher.update(encryptedText, 'hex', 'utf8');
+    decrypted += decipher.final('utf8');
+
+    return decrypted;
+}
+
+const text = "Network Security and Cryptography";
+console.log("Plain Text:", text);
+
+let pass = 'MySecretKey123'
+const key = crypto.scryptSync(pass, 'hello', 24);
+console.log('key: ',key);
+console.log('key size: ',key.length);
+
+const encrypted_text = aesEncrypt(text,key);
+console.log("Encrypted:", encrypted_text);
+console.log(encrypted_text.length);
+
+const decrypted_text = aesDecrypt(encrypted_text,key);
+console.log("Decrypted:", decrypted_text);
+
+#user input
+const readline = require('readline')
+
+const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout
+});
+
+rl.question("Enter Plain Text: ", (text) => {
+
+    console.log("\nPlain Text:", text);
+
+
+
+import hashlib
+
+
+def sha256(input):
+    hash1 = hashlib.sha256()
+    hash1.update(input.encode('utf-8'))
+
+    return hash1.hexdigest()
+
+
+def sha256_separate():
+
+    hash2 = hashlib.sha256()
+    hash2.update("Network ".encode('utf-8'))
+    hash2.update("Security ".encode('utf-8'))
+    hash2.update("and Cryptography".encode('utf-8'))
+
+    return hash2.hexdigest()
+
+
+# main
+input = "Network Security and Cryptography"
+
+hashed_val1 = sha256(input)
+
+print("Plaintext: ", input)
+print("Hashed value 1: ", hashed_val1)
+print(len(hashed_val1))
+
+hashed_val2 = sha256_separate()
+
+print("Hashed value 2: ", hashed_val2)
+print(len(hashed_val2))
+
+if hashed_val1 == hashed_val2:
+    print("Hashes match")
+else:
+    print("Hashes don't match")
+
+
+
+
+
+def convert_bin(c):
+    return bin(c)[2:]
+
+
+def convert_hex(c):
+    return hex(c)[2:]
+
+
+def transform_str(text, key):
+    print(
+        "Char".ljust(6) + 
+        "ASCII".ljust(8) +
+        "Binary".ljust(12) +
+        "Hex".ljust(6) +
+        "XOR(dec)".ljust(10) +
+        "XOR(char)".ljust(10) +
+        "XOR(bin)".ljust(12)
+    )
+
+    print("-" * 60)
+
+    for ch in text:
+        ascii_val = ord(ch)
+        ascii_bin = convert_bin(ascii_val)
+        ascii_hex = convert_hex(ascii_val)
+
+        xor_val = ascii_val ^ key
+        xor_char = chr(xor_val)
+        xor_bin = convert_bin(xor_val)
+
+        print(
+            ch.ljust(6) +
+            str(ascii_val).ljust(8) +
+            ascii_bin.ljust(12) +
+            ascii_hex.ljust(6) +
+            str(xor_val).ljust(10) +
+            xor_char.ljust(10) +
+            xor_bin.ljust(12)
+        )
+
+
+text = "HeLLo"
+key = 127
+
+transform_str(text, key)
+
+
+
+str_text = "Hello World 123"
+key = 55
+
+res = ""
+
+for ch in str_text:
+
+    if 'a' <= ch <= 'z':
+        ch = chr(((ord(ch) - ord('a') + key) % 26) + ord('a'))
+
+    elif 'A' <= ch <= 'Z':
+        ch = chr(((ord(ch) - ord('A') + key) % 26) + ord('A'))
+
+    elif '0' <= ch <= '9':
+        ch = chr(((ord(ch) - ord('0') + key) % 10) + ord('0'))
+
+    res += ch
+
+print("Cipher Text:", res)
+
+plain =""
+
+for ch in res:
+
+    if 'a' <= ch <= 'z':
+        ch = chr(((ord(ch) - ord('a') - (key % 26) + 26) % 26) + ord('a'))
+
+    elif 'A' <= ch <= 'Z':
+        ch = chr(((ord(ch) - ord('A') - (key % 26) + 26) % 26) + ord('A'))
+
+    elif '0' <= ch <= '9':
+        ch = chr(((ord(ch) - ord('0') - (key % 10) + 10) % 10) + ord('0'))
+
+    plain += ch
+
+
+print("Plain Text:", plain)
+
+
+
+
+
+import hashlib
+
+def sha256_hash(text):
+    return hashlib.sha256(text.encode('utf-8')).hexdigest()
+
+plain_text = input("Enter Plain Text: ")
+
+hash1 = sha256_hash(plain_text)
+hash2 = sha256_hash(plain_text)
+
+print("\nPlain Text:", plain_text)
+
+print("\nHash Value 1:")
+print(hash1)
+print("Length:", len(hash1))
+
+print("\nHash Value 2:")
+print(hash2)
+print("Length:", len(hash2))
+
+if hash1 == hash2:
+    print("\nVerification Result: Hashes Match")
+else:
+    print("\nVerification Result: Hashes Do Not Match")
+
+if plain_text[-1] != "X":
+    modified_text = plain_text[:-1] + "X"
+else:
+    modified_text = plain_text[:-1] + "Y"
+
+modified_hash = sha256_hash(modified_text)
+
+print("\nModified Message:")
+print(modified_text)
+
+print("\nModified Hash:")
+print(modified_hash)
+print("Length:", len(modified_hash))
+
+print("\nAvalanche Effect:")
+print("Changing one character completely changes the SHA-256 hash.")
